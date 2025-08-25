@@ -2,12 +2,14 @@
 
 $finder = (new PhpCsFixer\Finder())
     ->in(__DIR__)
-    ->exclude('var');
+    ->exclude('var')
+;
 
 return (new PhpCsFixer\Config())
+    ->setParallelConfig(PhpCsFixer\Runner\Parallel\ParallelConfigFactory::detect())
     ->setRules([
         '@PhpCsFixer' => true,
-        '@PSR12'      => true,
-        '@Symfony'    => true,
+        '@PSR12' => true,
+        '@Symfony' => true,
     ])
     ->setFinder($finder);

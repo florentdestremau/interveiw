@@ -8,6 +8,7 @@ use App\Entity\Ingredient;
 use App\Entity\Recipe;
 use App\Form\RecipeType;
 use App\Repository\RecipeRepository;
+use App\Service\CaloriesCalculator;
 use App\Transformer\IngredientTransformer;
 use App\Transformer\RecipeTransformer;
 use Doctrine\ORM\EntityManagerInterface;
@@ -62,10 +63,13 @@ final class RecipeController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_recipe_show', methods: ['GET'])]
-    public function show(Recipe $recipe): Response
+    public function show(Recipe $recipe, CaloriesCalculator $caloriesCalculator): Response
     {
+        $calories = $caloriesCalculator->getRecipeCalories($recipe);
+
         return $this->render('recipe/show.html.twig', [
             'recipe' => $recipe,
+            'calories' => $calories,
         ]);
     }
 
